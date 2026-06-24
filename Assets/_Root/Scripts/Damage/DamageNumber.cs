@@ -27,6 +27,7 @@ namespace _Root.Scripts.Damage
         public void Show(float amount, Vector3 worldPosition, bool isTowerDamage)
         {
             _worldPosition = worldPosition;
+            transform.position = _camera.WorldToScreenPoint(_worldPosition);
             _elapsed = 0f;
             _active = true;
             label.text = Mathf.RoundToInt(amount).ToString();
