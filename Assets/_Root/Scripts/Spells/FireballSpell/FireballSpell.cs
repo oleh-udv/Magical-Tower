@@ -14,17 +14,20 @@ namespace _Root.Scripts.Spells.FireballSpell
 
         protected override bool Cast()
         {
-            ITarget target = Dependencies.EnemyRegistry.GetRandom();
-            if (target == null) return false;
-
             Vector3 origin = Dependencies.CastOrigin.position;
+
+            ITarget target = Dependencies.EnemyRegistry.GetRandomInRadius(origin, _config.TargetingRadius);
+            
+            if (target == null) 
+                return false;
+
             Vector3 direction = (target.Transform.position - origin).normalized;
 
             FireballProjectile projectile =
-                Dependencies.ProjectileFactory.Create(_config.ProjectilePrefab, _config.Damage,
-                    _config.ProjectileSpeed);
+                Dependencies.ProjectileFactory.Create(_config.ProjectilePrefab, _config.Damage, _config.ProjectileSpeed);
 
             projectile.Launch(origin, direction, _config, Dependencies.BurningEffectFactory, Dependencies.GroundY);
+            
             return true;
         }
     }

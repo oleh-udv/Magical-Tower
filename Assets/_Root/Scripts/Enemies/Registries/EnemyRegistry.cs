@@ -7,6 +7,7 @@ namespace _Root.Scripts.Enemies.Registries
     public sealed class EnemyRegistry : IEnemyRegistry
     {
         private readonly List<ITarget> _enemies = new();
+        private readonly List<ITarget> _buffer = new();
         public IReadOnlyList<ITarget> ActiveEnemies => _enemies;
 
         public void Register(ITarget enemy) => _enemies.Add(enemy);
@@ -30,6 +31,24 @@ namespace _Root.Scripts.Enemies.Registries
                 if (IsVisible(camera, enemy.Transform.position))
                     yield return enemy;
             }
+        }
+        
+        public ITarget GetRandomInRadius(Vector3 center, float radius)
+        {
+            _buffer.Clear();
+            float sqrRadius = radius * radius;
+
+            for (int i = 0; i < _enemies.Count; i++)
+            {
+                ITarget enemy = _enemies[i];
+                if (!enemy.IsAlive) continue;
+
+                if ((enemy.Transform.position - center).sqrMagnitude <= sqrRadius)
+                    _buffer.Add(enemy);
+            }
+
+            if (_buffer.Count == 0) return null;
+            return _buffer[Random.Range(0, _buffer.Count)];
         }
 
         private bool IsVisible(Camera camera, Vector3 worldPosition)

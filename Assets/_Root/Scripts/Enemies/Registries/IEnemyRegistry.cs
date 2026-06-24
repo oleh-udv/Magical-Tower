@@ -10,6 +10,7 @@ namespace _Root.Scripts.Enemies.Registries
         void Register(ITarget enemy);
         void Unregister(ITarget enemy);
         ITarget GetRandom();
+        ITarget GetRandomInRadius(Vector3 center, float radius);
         IEnumerable<ITarget> GetVisible(Camera camera);
     }
 }
