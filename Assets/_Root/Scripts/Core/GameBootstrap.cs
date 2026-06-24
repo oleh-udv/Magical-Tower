@@ -12,12 +12,13 @@ namespace _Root.Scripts.Core
 
     public sealed class GameBootstrap : MonoBehaviour
     {
-        [Header("Configs")] [SerializeField] private TowerConfig towerConfig;
+        [Header("Configs")] 
+        [SerializeField] private TowerConfig towerConfig;
         [SerializeField] private DifficultyConfig difficultyConfig;
         [SerializeField] private SpellConfig[] spellConfigs;
 
-        [Header("Scene refs")] [SerializeField]
-        private Camera gameCamera;
+        [Header("Scene refs")] 
+        [SerializeField] private Camera gameCamera;
 
         [SerializeField] private Tower tower;
         [SerializeField] private Transform castOrigin;
@@ -56,7 +57,7 @@ namespace _Root.Scripts.Core
             spellHud.Build(spellCaster);
 
             _enemySpawner = new EnemySpawner(difficultyConfig, enemyFactory, tower.Transform, this);
-            _gameOverHandler = new GameOverHandler(tower, _enemySpawner, gameOverPanel);
+            _gameOverHandler = new GameOverHandler(tower, _enemySpawner, enemyRegistry, gameOverPanel);
             _enemySpawner.Start();
         }
     }

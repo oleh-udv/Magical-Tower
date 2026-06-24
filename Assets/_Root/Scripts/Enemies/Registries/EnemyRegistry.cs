@@ -51,6 +51,15 @@ namespace _Root.Scripts.Enemies.Registries
             return _buffer[Random.Range(0, _buffer.Count)];
         }
 
+        public void DeactivateAll()
+        {
+            for (int i = 0; i < _enemies.Count; i++)
+            {
+                if (_enemies[i] is Enemy enemy)
+                    enemy.Deactivate();
+            }
+        }
+
         private bool IsVisible(Camera camera, Vector3 worldPosition)
         {
             Vector3 vp = camera.WorldToViewportPoint(worldPosition);

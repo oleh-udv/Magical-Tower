@@ -27,7 +27,7 @@ namespace _Root.Scripts.Enemies
         public event Action<Enemy> Died;
 
         public Transform Transform => transform;
-        public bool IsAlive => _health is { IsAlive: true };
+        public bool IsAlive => _health.IsAlive;
         public EnemyConfig Config => _config;
 
         public void Initialize(EnemyConfig config, ITarget tower, IDamageNumberSpawner damageNumbers)
@@ -40,7 +40,9 @@ namespace _Root.Scripts.Enemies
         public void Spawn(Vector3 position)
         {
             transform.position = position;
-            if (visual != null) visual.localScale = Vector3.one * _config.Scale;
+            
+            if (visual != null)
+                visual.localScale = Vector3.one * _config.Scale;
 
             _health = new Health(_config.Health);
             _health.OnDied += OnDied;
@@ -58,6 +60,8 @@ namespace _Root.Scripts.Enemies
             _health.Reduce(amount);
             _damageNumbers.Spawn(amount, hitPoint, false);
         }
+
+        public void Deactivate() => _active = false;
 
         private void Update()
         {
