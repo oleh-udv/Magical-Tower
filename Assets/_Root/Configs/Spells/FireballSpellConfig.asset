@@ -1,0 +1,24 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 40513a007c2c4ee08122df3bd45c90b3, type: 3}
+  m_Name: FireballSpellConfig
+  m_EditorClassIdentifier: Assembly-CSharp::FireballSpellConfig
+  displayName: Fireball
+  icon: {fileID: 0}
+  cooldown: 2
+  damage: 7
+  projectileSpeed: 18
+  projectilePrefab: {fileID: 2542058308618336264, guid: 2224735554c41e9469e827f2d28b454f, type: 3}
+  explosionRadius: 5
+  burnDamagePerTick: 1
+  burnDuration: 3
+  burnTickInterval: 0.5
