@@ -1286,6 +1286,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 1435959273832120114, guid: 9e7174558af48554b960fc7552288b0f, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 3.5
+      objectReference: {fileID: 0}
     - target: {fileID: 3569474130997656246, guid: 9e7174558af48554b960fc7552288b0f, type: 3}
       propertyPath: m_Name
       value: Tower

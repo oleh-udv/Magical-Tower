@@ -14,10 +14,11 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::FireballSpellConfig
   displayName: Fireball
   icon: {fileID: 0}
-  cooldown: 2
+  cooldown: 5
   damage: 7
   projectileSpeed: 18
   projectilePrefab: {fileID: 2542058308618336264, guid: 2224735554c41e9469e827f2d28b454f, type: 3}
+  targetingRadius: 18
   explosionRadius: 5
   burnDamagePerTick: 1
   burnDuration: 3

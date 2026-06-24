@@ -14,7 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::EnemyConfig
   prefab: {fileID: 3973264580434670885, guid: cb296518fe2123849892f8f02ce46da1, type: 3}
   health: 10
-  moveSpeed: 1.5
+  moveSpeed: 2
   damage: 5
   attackInterval: 1
   scale: 1

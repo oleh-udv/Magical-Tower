@@ -36,8 +36,8 @@ MonoBehaviour:
     m_PreInfinity: 2
     m_PostInfinity: 2
     m_RotationOrder: 4
-  curveModifier: 1
-  curveDuration: 500
+  curveModifier: 3
+  curveDuration: 30
   enemyWeights:
   - EnemyConfig: {fileID: 11400000, guid: 30986d0d6b11ac44e8351802dac51cd7, type: 2}
     Weight: 60

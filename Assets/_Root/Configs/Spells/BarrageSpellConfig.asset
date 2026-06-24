@@ -14,7 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::BarrageSpellConfig
   displayName: Barrage
   icon: {fileID: 0}
-  cooldown: 0.5
+  cooldown: 1
   damage: 5
   projectileSpeed: 25
   projectilePrefab: {fileID: 4810178146313545174, guid: 68fd91331f13c7c478ce6e88b53d44ff, type: 3}
